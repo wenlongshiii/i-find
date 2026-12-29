@@ -256,6 +256,13 @@ class AppStore(private val context: Context) {
       targets = reorderDefaultTargets(targets, defaults)
     }
 
+    // One-time personal-edition upgrade: use the new built-in artwork for these
+    // three default IDs, even if the user had assigned the earlier gallery icons.
+    // Do not alter search templates, ordering, visibility, or other targets.
+    if (savedVersion < DEFAULT_TARGETS_PERSONAL_ICONS_VERSION) {
+      targets = PersonalBuiltinIcons.migrate(targets)
+    }
+
     saveTargets(targets)
     preferences.edit().putInt(KEY_DEFAULT_TARGETS_VERSION, DEFAULT_TARGETS_VERSION).apply()
   }
@@ -323,7 +330,8 @@ class AppStore(private val context: Context) {
     private const val DEFAULT_TARGETS_BUILTIN_ICONS_VERSION = 3
     private const val DEFAULT_TARGETS_FANQIE_VERSION = 4
     private const val DEFAULT_TARGETS_REORDERED_VERSION = 5
-    private const val DEFAULT_TARGETS_VERSION = DEFAULT_TARGETS_REORDERED_VERSION
+    private const val DEFAULT_TARGETS_PERSONAL_ICONS_VERSION = 6
+    private const val DEFAULT_TARGETS_VERSION = DEFAULT_TARGETS_PERSONAL_ICONS_VERSION
     private const val DEFAULT_VISIBLE_XIANYU_ID = "xianyu"
     private const val DEFAULT_FANQIE_ID = "fanqie_novel"
     private val NEW_BUILTIN_ICON_TARGET_IDS = setOf("amap", "zhihu", "netease_music")

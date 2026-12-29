@@ -62,7 +62,7 @@ android {
     applicationId = "com.cgl.ifind"
     minSdk = 26
     targetSdk = 35
-    versionCode = 13
+    versionCode = 14
     versionName = "2.4.1"
 
     vectorDrawables {
@@ -96,7 +96,7 @@ android {
 
     release {
       applicationIdSuffix = ".personal"
-      versionNameSuffix = "-personal"
+      versionNameSuffix = "-personal.2"
       isMinifyEnabled = true
       isShrinkResources = true
       // This personal build is signed offline with the owner's private key.

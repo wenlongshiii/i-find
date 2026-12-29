@@ -112,10 +112,11 @@ object DefaultTargets {
       primaryTemplate = "ctrip://wireless/search?keyword={keyword}",
       sortOrder = 15
     ),
-    installedAppTarget(
+    builtinTarget(
       id = "douban",
       name = "豆瓣",
       packageName = "com.douban.frodo",
+      iconValue = "douban.png",
       primaryTemplate = "douban://douban.com/search?q={keyword}",
       sortOrder = 16
     ),
@@ -186,10 +187,11 @@ object DefaultTargets {
       primaryTemplate = "spotify://search:{keyword}",
       sortOrder = 26
     ),
-    installedAppTarget(
+    builtinTarget(
       id = "twitter",
       name = "X",
       packageName = "com.twitter.android",
+      iconValue = "twitter.png",
       primaryTemplate = "x://search?query={keyword}&src=typed_query",
       sortOrder = 24
     ),
@@ -228,10 +230,11 @@ object DefaultTargets {
       primaryTemplate = "sapphire://search?query={keyword}",
       sortOrder = 29
     ),
-    installedAppTarget(
+    builtinTarget(
       id = "google",
       name = "Google",
       packageName = "com.google.android.googlequicksearchbox",
+      iconValue = "google.png",
       primaryTemplate = "https://www.google.com/search?q={keyword}",
       sortOrder = 28
     ),

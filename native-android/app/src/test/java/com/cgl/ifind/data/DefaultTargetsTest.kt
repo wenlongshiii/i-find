@@ -28,8 +28,7 @@ class DefaultTargetsTest {
         "ctrip",
         "douban",
         "toutiao",
-        "weibointernational",
-        "xiaoyuzhou",
+        "fanqie_novel",
         "tmall",
         "meituanwaimai",
         "dianping",
@@ -40,7 +39,9 @@ class DefaultTargetsTest {
         "spotify",
         "amazon",
         "google",
-        "bing"
+        "bing",
+        "weibointernational",
+        "xiaoyuzhou"
       ),
       targets.map { it.id }
     )
