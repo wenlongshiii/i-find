@@ -95,9 +95,12 @@ android {
     }
 
     release {
+      applicationIdSuffix = ".personal"
+      versionNameSuffix = "-personal"
       isMinifyEnabled = true
       isShrinkResources = true
-      signingConfig = signingConfigs.getByName("release")
+      // This personal build is signed offline with the owner's private key.
+      signingConfig = null
       proguardFiles(
         getDefaultProguardFile("proguard-android-optimize.txt"),
         "proguard-rules.pro"
