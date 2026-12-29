@@ -48,7 +48,12 @@ jobs:
           badging="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk")"
           printf '%s\n' "$badging"
           grep -F "package: name='com.cgl.ifind.debug'" <<< "$badging"
-          grep -F "arm64-v8a" <<< "$badging"
+          # A pure Kotlin/Java app may have no native-code line at all.
+          if grep -q '^native-code:' <<< "$badging"; then
+            grep -F "arm64-v8a" <<< "$badging"
+          fi
+          unzip -tq "$apk"
+          sha256sum "$apk"
           mkdir -p artifacts
           cp "$apk" artifacts/i-find-2.4.1-dark-arm64-v8a.apk
       - uses: actions/upload-artifact@v4
